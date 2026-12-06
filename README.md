@@ -12,9 +12,20 @@ Astra is a browser-based platform for visual discrete-event simulation. Start in
 
 ## Environment setup
 
-Copy `.env.example` to `.env` at the repository root and replace `POSTGRES_PASSWORD` with a unique local password. Copy `backend/.env.example` to `backend/.env` and put the same credentials in `ASTRA_DATABASE_URL`. Copy `frontend/.env.example` to `frontend/.env.local` if the API is not at the default `http://localhost:8000`.
+For a fresh copy of Astra, run these commands from the repository root:
 
-The example values are local placeholders. Do not commit actual secrets. Environment files other than examples are ignored by Git.
+```bash
+cp -n .env.example .env
+cp -n backend/.env.example backend/.env
+```
+
+1. Set a local PostgreSQL password in the root `.env`. Use the same password and port in `ASTRA_DATABASE_URL` in `backend/.env`. If you use managed PostgreSQL, set that variable to your own database connection URL.
+2. For chat, model generation, web search, and AI explanations, set `ASTRA_GEMINI_API_KEY` in `backend/.env` to a key from your own Google AI Studio project. Leave it blank to use the manual builder and simulator without AI.
+3. For GitHub sign-in, set `ASTRA_GITHUB_CLIENT_ID` and `ASTRA_GITHUB_CLIENT_SECRET` from your own GitHub OAuth App. Its callback must match `ASTRA_GITHUB_CALLBACK_URL`. Email sign-in works without these credentials.
+
+Restart the backend after changing credentials. Set the same variables in your hosting provider's backend environment if you deploy Astra. If the frontend uses an API URL other than `http://localhost:8000`, copy `frontend/.env.example` to `frontend/.env.local` and set `NEXT_PUBLIC_API_URL` to your backend URL.
+
+Share the Git checkout or an archive of tracked files. The real `.env` files are ignored by Git and should stay on each installation.
 
 ## Database startup
 

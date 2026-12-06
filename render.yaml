@@ -29,12 +29,11 @@ services:
       - key: ASTRA_DATABASE_URL
         sync: false # Connect your free Neon PostgreSQL connection string here
       - key: ASTRA_CORS_ORIGINS
-        # Update with your free Vercel frontend URL, e.g. https://astra.vercel.app
-        value: "http://localhost:3000"
+        sync: false # Enter your own HTTPS frontend origin when creating the service
       - key: ASTRA_AI_PROVIDER
         value: gemini
       - key: ASTRA_GEMINI_MODEL
         value: gemini-3.1-flash-lite
       - key: ASTRA_GEMINI_API_KEY
-        sync: false # Set free Google AI Studio key in Render dashboard
+        sync: false # Set a key from your own Google AI Studio project
 

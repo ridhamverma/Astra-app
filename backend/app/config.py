@@ -1,10 +1,13 @@
 import json
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 class Settings(BaseSettings):
@@ -108,7 +111,7 @@ class Settings(BaseSettings):
         return self
 
     model_config = SettingsConfigDict(
-        env_prefix="ASTRA_", env_file=".env", extra="ignore", hide_input_in_errors=True
+        env_prefix="ASTRA_", env_file=BACKEND_ENV_FILE, extra="ignore", hide_input_in_errors=True
     )
 
 
