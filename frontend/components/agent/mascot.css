@@ -1,0 +1,83 @@
+:root {
+  --mascot-body: var(--a-brand-gold); /* main body, accent yellow */
+  --mascot-shade: #c99a2e; /* title bar, bottom band, screen lip, hands, feet */
+  --mascot-highlight: #f0ce6b; /* window dots, top bevel line, cheek glints */
+  --mascot-depth: #a67f22; /* back slab that gives the body thickness */
+  --mascot-ink: #1f1e1d; /* eyes, mouth, cursor (same as app background) */
+  --mascot-shine: #ecebe6; /* eye shine dots, wing/confetti light */
+  --mascot-blush: #e08a3c; /* cheeks (55% opacity), error state window dots */
+  --mascot-ground: #141312; /* ground shadow under the mascot */
+  --mascot-outline: #3a3938; /* optional: 1.5px stroke only when placed on a dark surface needing separation */
+}
+
+.mascot {
+  display: inline-block;
+  width: var(--mascot-size, 240px);
+}
+.mascot__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.m-body {
+  fill: var(--mascot-body);
+}
+.m-shade {
+  fill: var(--mascot-shade);
+}
+.m-highlight {
+  fill: var(--mascot-highlight);
+}
+.m-depth {
+  fill: var(--mascot-depth);
+}
+.m-ink {
+  fill: var(--mascot-ink);
+}
+.m-shine {
+  fill: var(--mascot-shine);
+}
+.m-blush {
+  fill: var(--mascot-blush);
+}
+.m-ground {
+  fill: var(--mascot-ground);
+}
+.m-stroke {
+  fill: none;
+  stroke: var(--mascot-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Face per state: idle, look and jump share the idle face */
+.m-face {
+  display: none;
+}
+.mascot[data-state="idle"] .m-face--idle,
+.mascot[data-state="look"] .m-face--idle,
+.mascot[data-state="jump"] .m-face--idle,
+.mascot[data-state="think"] .m-face--think,
+.mascot[data-state="party"] .m-face--party,
+.mascot[data-state="error"] .m-face--error {
+  display: inline;
+}
+
+.mascot[data-state="error"] .m-dot {
+  fill: var(--mascot-blush);
+}
+
+/* Terminal cursor blink: 1s, hard steps */
+.m-cursor {
+  animation: mascot-cursor 1s steps(1) infinite;
+}
+@keyframes mascot-cursor {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

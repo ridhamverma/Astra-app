@@ -1,0 +1,118 @@
+/* Playback-only design contract. UI accent remains Astra's gold; operational states do not. */
+.astra-playback, .astra-builder-screen[data-view="playback"] {
+  --scene-font-body: var(--font-sans);
+  --text-muted: var(--scene-secondary);
+  --scene-gap: 8px; --scene-space-xs: 4px; --scene-space-sm: 8px; --scene-space-md: 12px; --scene-space-lg: 20px;
+  --scene-radius: 12px; --scene-radius-sm: 6px; --scene-control: 44px;
+  --scene-station-width: 248px; --scene-station-height: 264px; --scene-space-node: 14px; --scene-space-panel: 16px; --scene-space-footer: 10px; --scene-stat-width: 144px; --scene-readout-width: 224px; --scene-log-width: 300px; --scene-radius-node: 14px; --scene-title-mobile: 20px;
+  --scene-type-xs: 10px; --scene-type-sm: 11px; --scene-type: 12px; --scene-title: 24px;
+  --scene-waiting: #ebbf66; --scene-service: #83bfef; --scene-transfer: #bfabe9; --scene-rejected: #ffa8a0; --scene-completed: #8fdbb0;
+  --scene-text: var(--a-text); --scene-secondary: var(--a-secondary); --scene-border: var(--a-subtle); --scene-surface: var(--a-surface); --scene-track: var(--scene-border);
+}
+html .astra-builder-screen[data-view="playback"] .astra-playback { color: var(--scene-secondary); font-family: var(--scene-font-body); }
+html .astra-builder-screen[data-view="playback"] .astra-playback :is(.playback-station,.playback-inspector,.playback-event-log,.playback-edge-label,.playback-legend) { color: var(--scene-secondary); background: var(--scene-surface); border-color: var(--scene-border); }
+html .astra-builder-screen[data-view="playback"] .astra-playback :is(.station-name,.station-metrics dd,.playback-readout strong,.playback-inspector strong,.playback-event-log strong) { color: var(--scene-text); }
+html .astra-builder-screen[data-view="playback"] .astra-playback :is(button,select,summary) { color: var(--scene-text); background: var(--scene-surface); border: 1px solid var(--scene-border); border-radius: var(--scene-radius); min-width: var(--scene-control); min-height: var(--scene-control); font-size: var(--scene-type); font-family: var(--scene-font-body); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-button-primary { background: var(--accent); color: var(--a-on-accent); border-color: var(--accent); min-width: 80px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback button:disabled { opacity: 1; color: #b7b0a5; background: #292925; border-color: var(--scene-border); cursor: not-allowed; }
+html .astra-builder-screen[data-view="playback"] .astra-playback :is(button,select,input,summary,[role=button],.event-log-viewport):focus-visible { outline: 2px solid var(--scene-service); outline-offset: 3px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback :is(.workspace-chip,.astra-playback-controls) { color: var(--scene-secondary); border-color: var(--scene-border); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .playback-swatch { background: var(--scene-service); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .playback-swatch.waiting { background: transparent; border-color: var(--scene-waiting); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .playback-swatch.transfer { background: var(--scene-transfer); }
+.timeline-ticks i { background: var(--scene-service); }
+.timeline-ticks i[data-kind="completion"] { background: var(--scene-completed); }
+.timeline-ticks i[data-kind="rejection"] { background: var(--scene-rejected); }
+.station-load { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 var(--scene-radius) var(--scene-radius); overflow: hidden; background: #343430; }
+.station-load i { height: 100%; display: block; background: var(--scene-service); }
+.playback-station[data-kind="queue"] .station-load i { background: var(--scene-waiting); }
+.playback-station[data-active="true"] { box-shadow: 0 0 0 1px var(--scene-service), 0 0 16px #83bfef20; }
+.playback-person .person-status { stroke: var(--scene-service); fill: var(--scene-service); }
+.playback-person[data-state="waiting"] .person-status { stroke: var(--scene-waiting); fill: none; }
+.playback-person[data-state="walking"] .person-status { stroke: var(--scene-transfer); fill: var(--scene-transfer); }
+
+/* Transport presentation; all overrides stay within the Playback player card. */
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls {
+  --transport-edge: rgb(255 255 255 / .08);
+  position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 24px; flex: none; width: 100%; max-width: none;
+  transform: none; margin: 0; padding: 16px; border: 1px solid var(--transport-edge);
+  border-radius: 18px; background: linear-gradient(150deg, rgb(255 255 255 / .035), transparent 65%), var(--scene-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .04), 0 8px 24px rgb(0 0 0 / .16);
+  color: var(--scene-secondary); font-variant-numeric: tabular-nums;
+}
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-buttons { display: flex; align-items: center; gap: 8px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-icon-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0;
+  border: 1px solid transparent; border-radius: 12px; background: transparent;
+  color: var(--scene-text); cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-reset { color: var(--scene-secondary); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-icon-button:hover:not(:disabled) { background: rgb(255 255 255 / .06); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-icon-button:active:not(:disabled) { background: rgb(255 255 255 / .1); transform: scale(.96); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-toggle {
+  width: 52px; height: 52px; min-width: 52px; min-height: 52px; border-radius: 50%;
+  background: var(--accent); color: var(--a-on-accent);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-toggle:hover:not(:disabled) { background: var(--accent); transform: scale(1.04); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-toggle:active:not(:disabled) { background: var(--accent); transform: scale(.96); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls button:disabled { color: var(--scene-secondary); opacity: .45; background: transparent; box-shadow: none; cursor: not-allowed; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls :is(button,select,input):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-transport-divider { width: 1px; height: 24px; background: rgb(255 255 255 / .1); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-timeline-zone { min-width: 0; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-time-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls label { min-width: 0; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-time-heading label { font-size: 11px; color: var(--scene-secondary); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-time-heading strong { margin: 0; font-size: 24px; line-height: 1.2; color: var(--scene-text); white-space: nowrap; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-time-heading small { font-size: 12px; font-weight: 400; color: var(--scene-secondary); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-timeline { position: relative; min-width: 0; font-size: 11px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-track { position: relative; height: 32px; display: flex; align-items: center; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 32px; min-height: 32px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-webkit-slider-runnable-track { height: 7px; border-radius: 8px; background: linear-gradient(to right, var(--accent) var(--timeline-progress), rgb(255 255 255 / .1) var(--timeline-progress)); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-moz-range-track { height: 7px; border-radius: 8px; background: rgb(255 255 255 / .1); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-moz-range-progress { height: 7px; border-radius: 8px; background: var(--accent); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: -5.5px; border: 3px solid var(--scene-text); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); transition: transform 150ms ease; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-moz-range-thumb { width: 12px; height: 12px; border: 3px solid var(--scene-text); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); transition: transform 150ms ease; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input:is(:hover,:active)::-webkit-slider-thumb { transform: scale(1.12); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input:is(:hover,:active)::-moz-range-thumb { transform: scale(1.12); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-ticks { position: absolute; left: 9px; right: 9px; top: 23px; height: 5px; pointer-events: none; opacity: .5; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-ticks i { position: absolute; width: 1px; height: 3px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-ticks i[data-kind="completion"] { top: 1px; height: 2px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-ticks i[data-kind="rejection"] { height: 4px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-endpoints { display: flex; justify-content: space-between; font-size: 10px; color: var(--scene-secondary); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-tooltip { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 8px 12px; border: 1px solid var(--border-hairline); border-radius: 8px; background: var(--scene-surface); color: var(--scene-text); box-shadow: 0 4px 16px #0004; z-index: 15; pointer-events: none; white-space: nowrap; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-tooltip-event { display: none; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-meta { display: flex; align-items: center; gap: 16px; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-readout { display: grid; gap: 8px; width: auto; min-width: 140px; grid-column: auto; font-size: 11px; white-space: nowrap; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-status { display: inline-flex; align-items: center; justify-self: start; gap: 8px; padding: 4px 8px; border: 1px solid var(--transport-edge); border-radius: 20px; color: var(--scene-text); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--scene-waiting); }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-status[data-state="playing"] i { background: var(--scene-completed); animation: playback-status-pulse 1.6s ease-in-out infinite; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-status[data-state="finished"] i { background: var(--scene-secondary); }
+@keyframes playback-status-pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--scene-completed) 15%, transparent); } }
+@media (max-width: 1023px) {
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls { grid-template-columns: auto 1fr; gap: 16px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-meta { justify-content: flex-end; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-timeline-zone { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls { padding: 12px; gap: 12px 8px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-buttons { gap: 4px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-icon-button { min-width: 36px; min-height: 36px; width: 36px; height: 36px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-toggle { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-meta { flex-wrap: wrap; gap: 8px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-readout { min-width: 0; gap: 4px; justify-items: end; font-size: 10px; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .timeline-ticks { display: none; }
+}
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] .playback-status[data-state="playing"] i, html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] * { animation: none; transition: none; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] button.playback-toggle:is(:hover,:active), html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] .playback-toggle { box-shadow: none; transform: none; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] input::-webkit-slider-thumb { transition: none; box-shadow: none; transform: none; }
+html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls[data-reduced-motion="true"] input::-moz-range-thumb { transition: none; box-shadow: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-status[data-state="playing"] i, html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls * { animation: none; transition: none; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls button.playback-toggle:is(:hover,:active), html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-toggle { box-shadow: none; transform: none; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-webkit-slider-thumb { transition: none; box-shadow: none; transform: none; }
+  html .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls input::-moz-range-thumb { transition: none; box-shadow: none; transform: none; }
+}

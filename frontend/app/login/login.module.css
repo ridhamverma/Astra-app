@@ -1,0 +1,102 @@
+.page {
+  --ui-background: var(--a-canvas);
+  --ui-card: var(--a-surface);
+  --ui-foreground: var(--a-text);
+  --ui-card-foreground: var(--a-text);
+  --ui-muted: var(--a-elevated);
+  --ui-muted-foreground: var(--a-secondary);
+  --ui-primary: var(--a-accent);
+  --ui-primary-foreground: var(--a-on-accent);
+  --ui-input: var(--a-border);
+  --ui-border: var(--a-border);
+  --ui-ring: var(--a-focus);
+  --ui-destructive: var(--a-error);
+  --ui-radius: var(--a-radius-field);
+  color-scheme: dark;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  align-items: safe center;
+  justify-items: center;
+  padding: var(--a-space-8) var(--a-space-4);
+  background: var(--a-canvas);
+  color: var(--a-text);
+}
+.stack { display: grid; gap: var(--a-space-5); width: min(100%, 400px); }
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--a-space-2);
+  font: 550 25px/1.2 var(--a-font-display);
+}
+.card {
+  box-sizing: border-box;
+  gap: var(--a-space-5);
+  padding: var(--a-space-7);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-card);
+  background: var(--a-surface);
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--a-canvas), transparent 36%);
+}
+.header { padding: 0; text-align: center; }
+.title h1 {
+  margin: 0;
+  color: var(--a-text);
+  font: 550 var(--a-text-title)/var(--a-line-heading) var(--a-font-display);
+  letter-spacing: var(--a-tracking-title);
+}
+.content { padding: 0; }
+.fields { gap: var(--a-space-4); }
+.fields [data-slot="field-label"] { font-size: var(--a-text-label); }
+.fields :is(.github, .submit, .input) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--a-touch);
+  border-radius: var(--a-radius-field);
+}
+.fields :is(.github, .submit) { gap: var(--a-space-2); cursor: pointer; }
+.fields .github { color: var(--a-text); background: var(--a-elevated); border-color: var(--a-border); }
+.fields .github:hover { border-color: var(--a-border-strong); }
+.fields .submit { color: var(--a-on-accent); background: var(--a-accent); }
+.fields .submit:hover { background: var(--a-accent-hover); }
+.fields .input {
+  display: block;
+  border: 1px solid var(--a-border);
+  background: var(--a-input);
+  color: var(--a-text);
+  padding: 0 var(--a-space-3);
+  font-size: max(16px, var(--a-text-body));
+}
+.fields .input::placeholder { color: var(--a-muted); }
+.fields .input[aria-invalid="true"] { border-color: var(--a-error); }
+.fields .inputWithToggle { padding-inline-end: var(--a-touch); }
+.inputWrapper { position: relative; }
+.passwordToggle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--a-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--a-radius-field);
+  background: transparent;
+  color: var(--a-secondary);
+  cursor: pointer;
+}
+.passwordToggle:hover { color: var(--a-text); }
+.divider { margin-block: 0; }
+.divider [data-slot="field-separator-content"] { background: var(--a-surface); color: var(--a-secondary); font-size: var(--a-text-caption); }
+.account { text-align: center; }
+.account a, .backToChat { color: var(--a-text); text-underline-offset: 4px; }
+.backToChat { display: inline-flex; align-items: center; justify-self: center; gap: var(--a-space-2); color: var(--a-secondary); }
+.backToChat:hover, .account a:hover { color: var(--a-accent-hover); }
+.page :is(a, button, input):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .card { padding: var(--a-space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page :is(button, input) { transition: none; }
+}

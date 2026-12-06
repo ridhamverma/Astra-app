@@ -1,0 +1,156 @@
+.agent-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-inline-start: 1px solid var(--border);
+  background: var(--surface);
+}
+.agent-preview > .agent-sidebar-resize { inset: 0 auto 0 -5px; z-index: 40; }
+.agent-preview-actions { display: flex; align-items: center; gap: 2px; flex: none; }
+.agent-preview-loading {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--border) .6px, transparent .6px);
+  background-size: 18px 18px;
+}
+.agent-preview-loading-tools { position: absolute; z-index: 2; top: 8px; right: 8px; }
+.agent-preview-loader-status { position: relative; display: grid; justify-items: center; color: var(--text); }
+.agent-preview-loader-status .mascot { margin: -36px 0 -14px; }
+.agent-preview-loader-status strong { font-size: 15px; font-weight: 550; }
+.agent-simulator { flex: 1; min-height: 0; container: agent-simulator / inline-size; }
+.agent-simulator .astra-builder-screen {
+  --bg-app: var(--bg);
+  --bg-chrome: var(--surface);
+  --bg-card: var(--surface);
+  --bg-elevated: var(--surface-raised);
+  --bg-input: var(--surface-raised);
+  --border-hairline: var(--border);
+  --border-strong: var(--text-muted);
+  --edge: var(--text-muted);
+  --edge-arrow: var(--text-2);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --glass-fill: var(--surface);
+  --glass-fill-elevated: var(--surface-raised);
+  --glass-border: var(--border);
+  --glass-border-hover: var(--text-muted);
+  --glass-highlight: none;
+  --glass-shadow: none;
+  --builder-bg: var(--bg);
+  --builder-panel: var(--surface);
+  --builder-elevated: var(--surface-raised);
+  --builder-border: var(--border);
+  --builder-text: var(--text);
+  --builder-secondary: var(--text-2);
+  --builder-orange: var(--accent);
+  height: 100%;
+}
+.agent-simulator .astra-builder-screen > .astra-workspace-header {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+  padding: 0 12px;
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: none;
+}
+.agent-simulator .astra-builder-screen .builder-header-left { min-width: 0; gap: 3px; }
+.agent-simulator .astra-builder-screen .builder-project-title { color: var(--text); }
+.agent-simulator-mascot { flex: none; width: 24px; }
+.agent-simulator-mascot .mascot { margin-inline-start: -7px; pointer-events: none; }
+.agent-simulator .astra-builder-screen .builder-header-actions { display: flex; gap: 5px; }
+.agent-simulator .astra-builder-screen .builder-header-divider { display: none; }
+.agent-simulator .astra-builder-screen .builder-project-tabs button[aria-selected="true"],
+.agent-simulator .astra-builder-screen .builder-controls button[aria-pressed="true"] {
+  color: var(--text); background: var(--surface-raised); border-color: var(--border);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.agent-simulator .astra-builder-screen .builder-project-tabs { background: var(--bg); border-color: var(--border); }
+.agent-simulator .astra-builder-screen :is(.builder-canvas-actions, .builder-metrics, .builder-controls, .builder-tool-palette) {
+  background: var(--surface); border-color: var(--border); box-shadow: none;
+}
+.agent-simulator .astra-builder-screen .astra-canvas::after { display: none; }
+.agent-simulator .astra-builder-screen .astra-canvas { background: var(--bg); }
+.agent-simulator .astra-builder-screen :is(.builder-left-rail, .builder-controls) { margin: 0; }
+.agent-simulator .astra-builder-screen .builder-canvas-actions { min-height: 44px; padding: 4px 12px; }
+.agent-simulator .astra-builder-screen .builder-banner { color: var(--text); background: var(--surface); }
+.agent-simulator .astra-builder-screen .builder-banner.astra-notice-error { color: var(--error); }
+.agent-simulator .astra-builder-screen .builder-run { color: var(--on-accent); background: var(--accent); }
+.agent-simulator .astra-builder-screen .builder-run:hover:not(:disabled) { background: var(--accent-hover); }
+.agent-simulator .astra-builder-screen .builder-header-actions .builder-settings-action { border-color: var(--border); }
+
+@container agent-simulator (max-width: 1000px) {
+  .agent-simulator .astra-builder-screen > .astra-workspace-header {
+    height: auto; min-height: 84px; grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 6px; gap: 4px 8px;
+  }
+  .agent-simulator .astra-builder-screen .builder-header-left { grid-area: 1 / 1; }
+  .agent-simulator .astra-builder-screen .builder-header-actions { grid-area: 1 / 2; }
+  .agent-simulator .astra-builder-screen .builder-project-tabs {
+    grid-area: 2 / 1 / 3 / -1; justify-self: stretch; width: auto; min-width: 0; overflow-x: auto; scrollbar-width: none;
+  }
+  .agent-simulator .astra-builder-screen .builder-project-tabs button { flex: none; padding-inline: 8px; }
+  .agent-simulator .astra-builder-screen .builder-panel-open .builder-stage { margin-right: 0; }
+  .agent-simulator .astra-builder-screen .builder-inspector {
+    position: absolute; inset: 8px 8px 8px auto; width: min(320px, calc(100% - 16px)); max-height: none;
+    border-radius: 12px; z-index: 24; background: var(--surface);
+  }
+  .agent-simulator .astra-builder-screen .builder-sheet-scrim {
+    display: block; position: absolute; inset: 0; z-index: 19; background: rgb(0 0 0 / 36%);
+  }
+  .agent-simulator .astra-builder-screen .builder-canvas-meta { font-size: 11px; gap: 6px; }
+}
+@container agent-simulator (max-width: 570px) {
+  .agent-simulator .astra-builder-screen .builder-project-tabs button { padding-inline: 6px; }
+  .agent-simulator .astra-builder-screen .builder-left-rail.react-flow__panel { top: 8px; bottom: 12px; left: 8px; }
+  .agent-simulator .astra-builder-screen .builder-header-actions .builder-settings-action { width: 32px; min-width: 32px; }
+  .agent-simulator .astra-builder-screen .builder-header-actions .builder-run { padding-inline: 8px; }
+  .agent-simulator .astra-builder-screen .builder-header-actions .agent-icon-button { width: 30px; }
+  .agent-simulator .astra-builder-screen .builder-project-title span { font-size: 13px; }
+  .agent-simulator .astra-builder-screen .builder-project-title-wrap { min-width: 0; }
+}
+@media (min-width: 821px) {
+  .agent-preview > .agent-sidebar-resize { display: block; }
+}
+@media (max-width: 820px) {
+  .agent-shell[data-preview-open="true"] .agent-workspace { grid-template-columns: minmax(0, 1fr); }
+  .agent-shell[data-preview-open="true"] .agent-chat { display: none; }
+  .agent-preview { border-inline-start: 0; }
+  .agent-preview > .agent-sidebar-resize { display: none; }
+}
+.agent-shell[data-preview-full="true"] .agent-preview { border-inline-start: 0; }
+
+/* The preview can be narrow even on a wide viewport. */
+@container agent-simulator (max-width: 680px) {
+  html .agent-simulator .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px 8px;
+  }
+  html .agent-simulator .astra-builder-screen[data-view="playback"] .astra-playback .playback-timeline-zone {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  html .agent-simulator .astra-builder-screen[data-view="playback"] .astra-playback .playback-meta {
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html .agent-simulator .astra-builder-screen[data-view="playback"] .astra-playback .playback-readout {
+    width: auto;
+    min-width: 0;
+    gap: 4px;
+    justify-items: end;
+    text-align: end;
+  }
+  html .agent-simulator .astra-builder-screen[data-view="playback"] .astra-playback .astra-playback-controls .playback-speed-trigger {
+    min-width: 64px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .agent-simulator :is(.playback-speed-caption, .playback-speed small, .playback-speed-chevron) { display: none; }
+  .agent-simulator .playback-event-count { white-space: normal; }
+}
+@media (max-height: 500px) {
+  html .agent-simulator .astra-builder-screen[data-view="playback"] > .builder-body.workspace-pages { margin-bottom: 0; }
+}

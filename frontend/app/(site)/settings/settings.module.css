@@ -1,0 +1,168 @@
+.page {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--a-text);
+  background: var(--a-canvas);
+  padding: clamp(20px, 5vw, 54px) 18px 48px;
+  box-sizing: border-box;
+}
+.content {
+  max-width: 630px;
+  margin-inline: auto;
+  --ui-radius: 9px;
+  --ui-border: var(--a-border);
+  --ui-foreground: var(--a-text);
+  --ui-muted: var(--a-elevated);
+  --ui-input: var(--a-border);
+  --ui-ring: var(--a-focus);
+}
+.content :is(button, a, input):focus-visible {
+  outline: 2px solid var(--a-focus);
+  outline-offset: 3px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--a-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.back:hover { color: var(--a-text); }
+.heading {
+  margin: 17px 0 24px;
+  font: 550 clamp(34px, 5vw, 46px)/1.08 var(--font-display);
+  letter-spacing: -.025em;
+}
+.sections { display: grid; gap: 12px; }
+.panel {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 23px);
+  border: 1px solid var(--a-border);
+  border-radius: 15px;
+  background: var(--a-surface);
+}
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.photoRow, .preference, .session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.photo { flex: none; }
+.photo :global(.agent-profile-avatar) {
+  width: 56px;
+  height: 56px;
+  background: var(--a-elevated);
+  font-size: 22px;
+  font-weight: 600;
+}
+.details { min-width: 0; }
+.actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.details p, .feedback, .error {
+  margin: 6px 0 0;
+  color: var(--a-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.panel .error, .feedback[data-error="true"] { color: #ffbfb7; }
+.feedback:empty { display: none; }
+.content :is(.secondary, .primary, .quiet) {
+  min-height: 38px;
+  padding-inline: 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.content .secondary {
+  color: var(--a-text);
+  background: var(--a-elevated);
+  border-color: var(--a-border);
+}
+.content .secondary:hover:not(:disabled) { border-color: var(--a-subtle); }
+.content .quiet { color: var(--a-secondary); }
+.content .quiet:hover:not(:disabled) { color: var(--a-text); background: var(--a-elevated); }
+.content .primary {
+  color: var(--a-on-accent);
+  background: var(--a-accent);
+  border: 1px solid transparent;
+}
+.content .primary:hover:not(:disabled) { background: var(--a-accent-hover); }
+.content .primary:disabled {
+  color: var(--a-secondary);
+  background: var(--a-elevated);
+}
+.nameForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 7px 10px;
+  margin-top: 19px;
+}
+.nameForm .feedback { grid-column: 1 / -1; margin: 0; }
+.field {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.content .input {
+  box-sizing: border-box;
+  height: 38px;
+  min-width: 0;
+  padding-inline: 10px;
+  background: var(--a-canvas);
+  color: var(--a-text);
+  border: 1px solid var(--a-border);
+  border-radius: 9px;
+  font-size: 16px;
+}
+.email { margin: 15px 0 0; }
+.email dt, .preference label { font-size: 13px; font-weight: 550; }
+.email dd { margin: 3px 0 0; color: var(--a-secondary); overflow-wrap: anywhere; font-size: 14px; }
+.preference { justify-content: space-between; }
+.switch {
+  position: relative;
+  flex: none;
+  appearance: none;
+  width: 43px;
+  height: 25px;
+  margin: 0;
+  border: 1px solid var(--a-subtle);
+  border-radius: 99px;
+  background: var(--a-elevated);
+  cursor: pointer;
+}
+.switch::after {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--a-secondary);
+  content: "";
+  transition: translate 140ms ease;
+}
+.switch:checked { background: var(--a-accent); border-color: var(--a-accent); }
+.switch:checked::after { translate: 18px; background: var(--a-on-accent); }
+.session { justify-content: space-between; flex-wrap: wrap; }
+.session h2 { margin: 0; }
+.session .error { flex-basis: 100%; margin: 0; }
+@media (max-width: 400px) {
+  .photoRow { align-items: start; }
+  .back, .content :is(.secondary, .primary, .quiet), .content .input { min-height: 42px; }
+}
+@media (max-width: 340px) {
+  .nameForm { grid-template-columns: minmax(0, 1fr); }
+  .nameForm button { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch::after { transition: none; }
+}
